@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dialog</title>
+    <style>
+        [popover]:popover-open {
+            padding: 2rem;
+            border: 1px solid;
+            border-radius: 8px;
+
+            opacity: 1;
+            transition: opacity .3s, transform .3s;
+            transition-behavior: allow-discrete;
+        }
+
+        [popover]::backdrop {
+            background-color: rgba(82, 55, 105, 0.33);
+            backdrop-filter: blur(1px);
+        }
+
+
+        @starting-style {
+            [popover]:popover-open {
+                opacity: 0;
+                transform: scale(.9);
+            }
+
+            [popover]:popover-open:backdrop {
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Dialog</h1>
+
+    <fieldset>
+        <button popovertarget="dialog-A">Show Dialog A</button>
+        <hr>
+        <button popovertarget="dialog-B" popovertargetaction="show">Show Dialog B</button>
+        <button popovertarget="dialog-B" popovertargetaction="hide">Hide Dialog B</button>
+        <hr>
+        <button popovertarget="dialog-C">Show Dialog C</button>
+    </fieldset>
+
+
+
+    <section>
+        <div id="dialog-A" popover>
+            <h1>Olá Mundo!</h1>
+            <p>Uma mensagem meio importante vai aqui!</p>
+            <button popovertarget="dialog-A" popovertargetaction="hide">Hide Dialog A</button>
+        </div>
+
+        <div id="dialog-B" popover>
+            <h1>Hola Mundo!</h1>
+            <p>Un message mas o menos importante se va aqui!</p>
+            <button popovertarget="dialog-B" popovertargetaction="hide">Hide Dialog B</button>
+        </div>
+
+        <div id="dialog-C" popover>
+            <h1>Hello World!</h1>
+            <p>A somewhat important message goes here!</p>
+            <button onclick="closeDialog()">Hide Dialog B</button>
+        </div>
+    </section>
+
+
+    <script>
+        function closeDialog() {
+            const dialog = document.querySelector('#dialog-C')
+            console.log(dialog)
+            dialog.hidePopover()
+        }
+    </script>
+</body>
+
+</html>
