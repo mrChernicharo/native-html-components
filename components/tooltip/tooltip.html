@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <style>
+        body {
+            font-family: monospace;
+
+            margin: 0;
+            min-height: 100svh;
+            background-color: burlywood;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tooltip {
+            position: absolute;
+
+            background: #333;
+            color: white;
+            border-radius: 4px;
+            padding: 0.5rem;
+            max-width: 260px;
+
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.2s ease-in-out 0.4s;
+        }
+
+        /* :focus-visibel -- Also support focus for accessibility */
+        .tooltip-container:has(.tooltip-trigger:hover) .tooltip,
+        .tooltip-container:has(.tooltip-trigger:focus-visible) .tooltip {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Positioning */
+        .tooltip-bl {
+            top: calc(anchor(bottom) + 4px);
+            left: anchor(left);
+        }
+
+        .tooltip-tr {
+            bottom: calc(anchor(top) + 4px);
+            right: anchor(right);
+        }
+
+        .tooltip-tc {
+            bottom: calc(anchor(top) + 4px);
+            left: anchor(center);
+            translate: -50% 0%;
+        }
+
+        .tooltip-bc {
+            top: calc(anchor(bottom) + 4px);
+            left: anchor(center);
+            translate: -50% 0%;
+        }
+    </style>
+
+</head>
+
+<body>
+    <h1>Tooltip</h1>
+
+    <div class="tooltip-container">
+        <button class="tooltip-trigger" aria-describedby="tooltip-id" style="anchor-name: --tooltip-01">
+            Hover me 01
+        </button>
+        <div id="tooltip-id" class="tooltip tooltip-bl" style="position-anchor: --tooltip-01" role="tooltip">
+            01. This is a native CSS tooltip! Bottom Left
+            01. This is a native CSS tooltip! Bottom Left
+        </div>
+    </div>
+
+    <hr>
+
+
+    <div class="tooltip-container">
+        <button class="tooltip-trigger" aria-describedby="tooltip-id-02" style="anchor-name: --tooltip-02">
+            Hover me 02
+        </button>
+        <div id="tooltip-id-02" class="tooltip tooltip-tr" style="position-anchor: --tooltip-02" role="tooltip">
+            02. This is another native CSS tooltip! Top Right
+        </div>
+    </div>
+
+    <hr>
+
+    <div class="tooltip-container">
+        <button class="tooltip-trigger" aria-describedby="tooltip-id-03" style="anchor-name: --tooltip-03">
+            Hover me 03
+        </button>
+        <div id="tooltip-id-03" class="tooltip tooltip-tc" style="position-anchor: --tooltip-03" role="tooltip">
+            03. This is yet another native CSS tooltip!!!! Top Center
+        </div>
+    </div>
+
+    <hr>
+
+    <div class="tooltip-container">
+        <button class="tooltip-trigger" aria-describedby="tooltip-id-04" style="anchor-name: --tooltip-04">
+            Hover me 04
+        </button>
+        <div id="tooltip-id-04" class="tooltip tooltip-bc" style="position-anchor: --tooltip-04" role="tooltip">
+            04. Yesss! Bottom Center
+        </div>
+    </div>
+
+</body>
+
+</html>
